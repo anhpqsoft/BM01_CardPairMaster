@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "625721942044",
+    "project_id": "card-pair-master",
+    "storage_bucket": "card-pair-master.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:625721942044:android:6e5d780619ffb4305dffd9",
+        "android_client_info": {
+          "package_name": "com.bimo.cardpairmaster"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBXWczZ81SxvP_d1SbwVx_nhSodkQo06o0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
