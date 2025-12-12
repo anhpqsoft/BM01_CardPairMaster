@@ -3,13 +3,14 @@ package com.bimo.cardpairmaster.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.navArgument
+import com.bimo.cardpairmaster.MainViewModel
 import com.bimo.cardpairmaster.screens.category.CategoryScreen
+import com.bimo.cardpairmaster.screens.finish.FinishScreen
 import com.bimo.cardpairmaster.screens.game.GameScreen
 import com.bimo.cardpairmaster.screens.home.HomeScreen
+import com.bimo.cardpairmaster.screens.mode.ModeScreen
 import com.bimo.cardpairmaster.screens.splash.SplashScreen
 import com.google.firebase.analytics.FirebaseAnalytics
 
@@ -19,6 +20,7 @@ fun AppNavHost(
     firebaseAnalytics: FirebaseAnalytics,
     modifier: Modifier = Modifier,
     startDestination: String = AppRoute.Splash.route,
+    mainViewModel: MainViewModel,
 ) {
     NavHost(
         navController = navHostController,
@@ -43,17 +45,40 @@ fun AppNavHost(
             })
         }
         composable(AppRoute.Category.route) {
-            CategoryScreen(firebaseAnalytics = firebaseAnalytics, onNavListener = { route ->
-                navHostController.navigate(route)
-            })
+            CategoryScreen(
+                firebaseAnalytics = firebaseAnalytics,
+                onNavListener = {
+                    navHostController.navigate(AppRoute.Mode.route)
+                },
+                mainViewModel = mainViewModel,
+            )
         }
-        composable(
-            AppRoute.Game.route,
-            arguments = listOf(navArgument(ScreenRoutes.KEY_ARGS_CATEGORY) { type = NavType.StringType })
-        ) {
-            val category = it.arguments?.getString(ScreenRoutes.KEY_ARGS_CATEGORY) ?: ScreenRoutes.EMPTY_STRING
-            GameScreen(category = category)
+        composable(AppRoute.Mode.route) {
+            ModeScreen(
+                firebaseAnalytics = firebaseAnalytics,
+                onNavListener = {
+                    navHostController.navigate(AppRoute.Game.route)
+                },
+                mainViewModel = mainViewModel,
+            )
+        }
+        composable(AppRoute.Game.route) {
+            GameScreen(
+                firebaseAnalytics = firebaseAnalytics,
+                onNavListener = {
+                    navHostController.navigate(AppRoute.Finish.route)
+                },
+                mainViewModel = mainViewModel,
+            )
+        }
+        composable(AppRoute.Finish.route) {
+            FinishScreen(
+                firebaseAnalytics = firebaseAnalytics,
+                onNavListener = {
+                    navHostController.navigate(AppRoute.Game.route)
+                },
+                mainViewModel = mainViewModel,
+            )
         }
     }
-
 }

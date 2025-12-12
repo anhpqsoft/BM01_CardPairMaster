@@ -7,22 +7,28 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.bimo.cardpairmaster.data.model.CardData
 
 @Composable
 fun CardGrid(
     cards: List<CardData>,
+    isBlockGesture: Boolean,
+    fixed: Int = 2,
+    padding: Dp = 20.dp,
+    margin: Dp = 8.dp,
+    height: Dp = 100.dp,
     onCardClick: (CardData) -> Unit
 ) {
     LazyVerticalGrid(
-        columns = GridCells.Fixed(2),
-        modifier = Modifier.padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        columns = GridCells.Fixed(fixed),
+        modifier = Modifier.padding(padding),
+        verticalArrangement = Arrangement.spacedBy(margin),
+        horizontalArrangement = Arrangement.spacedBy(margin)
     ) {
         items(cards, key = { it.id }) { card ->
-            MemoryCard(card = card, onClick = { onCardClick(card) })
+            MemoryCard(height = height, card = card, isBlockGesture = isBlockGesture, onClick = { onCardClick(card) })
         }
     }
 }

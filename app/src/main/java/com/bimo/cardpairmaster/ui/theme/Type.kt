@@ -1,12 +1,29 @@
 package com.bimo.cardpairmaster.ui.theme
 
 import androidx.compose.material3.Typography
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 // Set of Material typography styles to start with
+
+val AppTypography = Typography(
+    bodyLarge = TextStyle(
+        fontFamily = LuckiestGuy,
+        fontWeight = FontWeight.Normal,
+        fontSize = 15.sp,
+        color = Color.Black,
+    ),
+    titleLarge = TextStyle(
+        fontFamily = LuckiestGuy,
+        fontWeight = FontWeight.Bold,
+        fontSize = 22.sp,
+        color = Color.Black,
+    )
+)
+
 val Typography = Typography(
     bodyLarge = TextStyle(
         fontFamily = FontFamily.Default,
